@@ -3,10 +3,11 @@
     python tools/build.py <path to StormLib shared library> <tag>
 
 Writes pd2data-<N>x-density.mpq for each density, pd2data.mpq (= 1x), the DLLs,
-and manifest.json for the launcher. The MPQs hold data/ as committed: in MPQ mode
-the game reads the .bin tables, so each .bin must come from running the game with
--txt after its .txt changed. check_bins() fails the build when one is missing or
-its record count differs from the .txt's rows; it can't tell other stale contents.
+the standalone filter, the drag-and-drop modpack zip, and manifest.json for the
+launcher. The MPQs hold data/ as committed: in MPQ mode the game reads the .bin
+tables, so each .bin must come from running the game with -txt after its .txt
+changed. check_bins() fails the build when one is missing or its record count
+differs from the .txt's rows; it can't tell other stale contents.
 """
 import ctypes
 import hashlib
@@ -15,6 +16,7 @@ import os
 import shutil
 import struct
 import sys
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -25,6 +27,9 @@ DIST = os.path.join(ROOT, 'dist')
 EXCEL = os.path.join(DATA, 'global', 'excel')
 DLLS = ['BH.dll', 'D2Game.dll', 'D2Game-IdentifiedMagic.dll']
 DENSITIES = [1, 2, 3, 5, 10]
+FILTER = os.path.join(ROOT, 'Reawakening_Vanilla_Plus.filter')
+SP_MARKER = 'BH.ReawakeningSinglePlayer.enable'
+MODPACK = 'PD2-Singleplayer-Modpack.zip'
 # Tables the game reads straight from .txt and never compiles (same set as PD2's own mpq).
 TXT_ONLY_TABLES = {'aiparms', 'cubemod', 'cubetype', 'miniskillicons', 'monname',
                    'soundenviron', 'treasureclass', 'weaponclass'}
@@ -182,6 +187,19 @@ def write_mpq(storm, path, files):
         assert reader.read_file(archived) == data, f'{path}: {archived} does not read back'
 
 
+def write_modpack():
+    """One-drag package: merge its ProjectD2 folder into an existing ProjectD2 install."""
+    path = os.path.join(DIST, MODPACK)
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        for name in DLLS + ['pd2data.mpq']:
+            z.write(os.path.join(DIST, name), f'ProjectD2/{name}')
+        z.write(os.path.join(ROOT, SP_MARKER), f'ProjectD2/{SP_MARKER}')
+        # BH tries loot.filter first and falls back to default.filter, so ship both.
+        z.write(FILTER, 'ProjectD2/loot.filter')
+        z.write(FILTER, 'ProjectD2/default.filter')
+        z.write(os.path.join(ROOT, 'INSTALL.txt'), 'INSTALL.txt')
+
+
 def load_storm(lib):
     storm = (ctypes.WinDLL if os.name == 'nt' else ctypes.CDLL)(lib)
     path_t = ctypes.c_wchar_p if os.name == 'nt' else ctypes.c_char_p
@@ -212,12 +230,18 @@ def main():
     shutil.copy(os.path.join(DIST, 'pd2data-1x-density.mpq'), os.path.join(DIST, 'pd2data.mpq'))
     for dll in DLLS:
         shutil.copy(os.path.join(ROOT, dll), DIST)
+    shutil.copy(FILTER, DIST)
+    write_modpack()
 
     repo = os.environ.get('GITHUB_REPOSITORY', 'synpoox/pd2-reawakening')
+    # The launcher manifest lists only the files it knows how to install. Keep the
+    # standalone filter and modpack zip out of it so the launcher never moves them.
+    manifest_files = sorted([f'pd2data-{n}x-density.mpq' for n in DENSITIES]
+                            + ['pd2data.mpq'] + DLLS)
     manifest = [{'filename': f,
                  'url': f'https://github.com/{repo}/releases/download/{tag}/{f}',
                  'hash': hashlib.sha256(read_bytes(os.path.join(DIST, f))).hexdigest()}
-                for f in sorted(os.listdir(DIST))]
+                for f in manifest_files]
     with open(os.path.join(DIST, 'manifest.json'), 'w') as fh:
         json.dump(manifest, fh, indent=2)
     print('\n'.join(f"{m['hash'][:12]}  {m['filename']}" for m in manifest))
