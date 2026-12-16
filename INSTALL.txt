@@ -1,38 +1,19 @@
 PROJECT DIABLO 2 - SINGLEPLAYER MODPACK
-=======================================
 
-Requirements
-------------
-- Project Diablo 2 (Season 14) installed.
-- PD2-PlugY installed: https://github.com/synpoox/PD2-PlugY
-  If you do not have it, drag PD2-PlugY's ProjectD2 folder into your
-  existing ProjectD2 folder first.
+1. Back up your ProjectD2 folder.
+2. Open PD2-Singleplayer-Modpack.zip.
+3. Drag its ProjectD2 folder over your existing ProjectD2 folder.
+   Replace the files in the destination.
+4. Launch the game.
 
-Install
--------
-1. Open PD2-Singleplayer-Modpack.zip.
-2. Drag its ProjectD2 folder into your existing ProjectD2 folder
-   (the one containing Game.exe, pd2data.mpq and PlugY.exe).
-   Choose "Replace the files in the destination".
-3. Run ProjectD2\PlugY.exe.
-4. At Akara, Alkor's quest potion should read "v14.0.5 Alliance".
+The zip installs:
+  ProjectD2\pd2data.mpq
+  ProjectD2\BH.dll
+  ProjectD2\D2Game.dll
+  ProjectD2\D2Game-IdentifiedMagic.dll
+  ProjectD2\BH.ReawakeningSinglePlayer.enable
+  ProjectD2\loot.filter
+  ProjectD2\default.filter
 
-What the zip installs
----------------------
-ProjectD2\pd2data.mpq
-ProjectD2\BH.dll
-ProjectD2\D2Game.dll
-ProjectD2\D2Game-IdentifiedMagic.dll
-ProjectD2\BH.ReawakeningSinglePlayer.enable
-ProjectD2\loot.filter
-ProjectD2\default.filter
-
-Notes
------
-- Back up your existing ProjectD2 folder first.
-- Do not run the PD2 launcher on this copy after installing; it may
-  overwrite the mod and/or the filter.
-- Existing characters and stashes from other mods are not compatible.
-  Start with a fresh Save folder.
-- The filter is the Reawakening Vanilla Plus filter, a heavily modified
-  Hiim filter. It is installed as loot.filter and default.filter.
+Just want the filter? Copy Reawakening_Vanilla_Plus.filter into
+ProjectD2 as loot.filter.
