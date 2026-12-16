@@ -7,10 +7,10 @@ Current version: **v14.0.5 (Alliance)**.
 ## What this fork changes
 
 - **Boss essences restored.** Reawakening removes the act-boss essences used for respecs. This fork puts them back in Nightmare and Hell, including quest kills, at 40-65%.
-- **Starter scrolls.** New characters start with a Scroll of Identify and a Scroll of Town Portal instead of tomes.
+- **Starter scrolls.** New characters start with a Scroll of Identify and a Scroll of Town Portal instead of tomes, and no starting box.
 - **Token price.** Token of Absolution costs 500,000 gold.
 - **High runes.** `Treasure Fallen Rune H` uses the `Runes 17` table again.
-- **BH fixes.** Item level, affix level and base defense tooltips work; summon refresh works in single player; T1-T3 map bosses use tier-specific drops; `of Balance` can roll on large charms.
+- **BH fixes.** Item level, affix level and base defense tooltips work; summon refresh works in single player; `of Balance` can roll on large charms.
 - **Beginner filter.** The Reawakening Vanilla Plus filter, described below.
 
 Reawakening's own content is documented in its [README](https://github.com/synpoox/pd2-reawakening#readme). SPP's content is in [SPP's README](https://github.com/Lukaszpg/PD2-Single-Player-Plus-mod#readme).
