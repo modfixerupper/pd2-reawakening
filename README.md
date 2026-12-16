@@ -7,7 +7,7 @@ Current version: **v14.0.5 (Alliance)**.
 ## What this fork changes
 
 - **Boss essences restored.** Reawakening removes the act-boss essences used for respecs. This fork puts them back in Nightmare and Hell, including quest kills, at 40-65%.
-- **Starter scrolls.** New characters start with a Scroll of Identify and a Scroll of Town Portal instead of tomes, and no starting box.
+- **Vanilla starting items.** New characters start with the vanilla items again instead of two tomes and a Horadric Cube.
 - **Token price.** Token of Absolution costs 500,000 gold.
 - **High runes.** `Treasure Fallen Rune H` uses the `Runes 17` table again.
 - **BH fixes.** Item level, affix level and base defense tooltips work; summon refresh works in single player; `of Balance` can roll on large charms.
